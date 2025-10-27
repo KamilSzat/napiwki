@@ -1,0 +1,85 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="napiwki.MainPage" BackgroundColor="#f5f5f5">
+
+    <ScrollView>
+        <VerticalStackLayout
+            Padding="20,0"
+            Spacing="15" 
+            BackgroundColor="#f5f5f5" >
+            <Label
+                Text="Kalkulator napiwków"
+                HorizontalOptions="Center"
+                FontSize="28"
+                FontAttributes="Bold"
+                TextColor="White"
+                BackgroundColor="blue"
+                Padding="20"
+                />
+            <Label 
+                Text="Kwota rachunku: "
+                    TextColor="black"
+                
+                />
+                <Entry 
+                x:Name="entry1"  
+                HorizontalOptions="Start"
+                WidthRequest="130"
+                    Keyboard="Numeric"
+                    Placeholder="Wpisz kwotę"
+                    TextColor="Black"
+                   />
+
+            
+            <Label
+                TextColor="Black"
+                Text="Procent napiwku: "
+                />
+            <Label
+                TextColor="Black"
+                Text="{Binding Source={x:Reference Slider1}, Path=Value, StringFormat=' {0:F0}'}"
+                />
+           
+            <Slider
+                x:Name="Slider1"
+                Minimum="0"
+                Maximum="30"
+                Value="15"
+                />
+            <Button 
+                Text="Oblicz napiwek"
+                WidthRequest="150"
+                HorizontalOptions="Center"
+                BackgroundColor="green"
+                TextColor="white"
+                Clicked="OnObliczClicked"
+                MinimumHeightRequest="50"
+                />
+            <Label
+                x:Name="wynik"
+                Text="Napiwek wynosi: "
+                FontSize="20"
+                FontAttributes="Bold"
+                BackgroundColor="DarkBlue"
+                />
+            <Label
+                x:Name="suma"
+                Text="Łącznie do zapłaty: " 
+                FontAttributes="Bold"
+                BackgroundColor="DarkBlue"
+                />
+            <Button 
+                Text="Reset"
+                WidthRequest="150"
+                Clicked="Button_Clicked2"
+                HorizontalOptions="Center"
+                BackgroundColor="orange"
+                TextColor="white"
+                MinimumHeightRequest="50"
+               />
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>
